@@ -23,6 +23,7 @@ function values (e) {
   e.preventDefault()
   const formData = new FormData(form);
   const getValues = Object.fromEntries(formData)
+
   const id = Date.now()
   getValues.id = id
   const  {weight, height, age } = getValues;
@@ -36,16 +37,21 @@ function values (e) {
 
 //bmi calculation
 function bmi(YourWeight, YourHeight, YourAge) {
+    if(!YourAge || !YourHeight ||  !YourWeight){
+    alert('Please enter fieds');
+    return;
+  }
   let bmiValue;
   let bmi = YourWeight/YourHeight**2
   bmiScore = bmi
   bmi =  bmi.toFixed(2);
-  if(!YourAge || !YourHeight ||  !YourWeight){
-    alert('Please enter fieds') 
-  }
+  
   if(YourAge >= 18){
-    bmi < 18.5 ? bmiValue = "Underweight" : bmi >= 18.5 && bmi <=24.9 ? bmiValue = "Normal weight" : bmi >=25 && bmi <=29.9 ? bmiValue = "Overweight" : "Obese";
-  } 
+    bmi < 18.5 ? bmiValue = "Underweight" : bmi >= 18.5 && bmi <=24.9 ? bmiValue = "Normal weight" : bmi >=25 && bmi <=29.9 ? bmiValue = "Overweight" : bmiValue= "Obese";
+  } else {
+    bmiValue = "age below 18"
+    bmiScore = 0
+  }
   return bmiValue
   
 
@@ -73,6 +79,7 @@ function showData () {
 for(let getInput of input){
   getInput.style.padding = '.6rem 1.2rem'
   getInput.style.border = '2px solid #555'
+  
 
 }
 button.style.padding = '.8rem 1.2rem';
